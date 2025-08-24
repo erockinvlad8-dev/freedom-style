@@ -1,0 +1,42 @@
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  password String
+  name     String?
+  role     String?  // "user" или "moderator"
+  messages Message[]
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  text      String
+  from      String   // "user" или "moderator"
+  userId    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+ 
+model ChatMessage {
+  id        Int      @id @default(autoincrement())
+  userEmail String
+  text      String
+  from      String   // 'user' | 'admin'
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  price       Float
+  image       String
+  createdAt   DateTime @default(now())
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  name     String?
+  role     String? // admin или user
+}
